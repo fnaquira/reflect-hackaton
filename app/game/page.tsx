@@ -1,16 +1,14 @@
+"use client"
+
 import { GameFlow } from "@/components/game/game-flow"
 import { CopilotSidebarWrapper } from "@/components/copilot-sidebar-wrapper"
-
-export const metadata = {
-  title: "Ruleta Emocional — Reflect",
-  description: "Un reto emocional generado por IA para mover tu estado de ánimo.",
-}
+import { CopilotProvider } from "@/components/copilot-provider"
 
 export default function GamePage() {
   return (
-    <>
+    <CopilotProvider>
       <GameFlow />
       <CopilotSidebarWrapper />
-    </>
+    </CopilotProvider>
   )
 }
