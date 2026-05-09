@@ -342,3 +342,26 @@ export async function getAllSessions(): Promise<CheckInSession[]> {
   console.log('[v0] Loading mock sessions for demo purposes')
   return MOCK_SESSIONS_DATA
 }
+
+export interface RuletaSessionInput {
+  initialMood: number
+  finalMood: number
+  challenge: string
+  gameScore: number
+  gameWon: boolean
+  habits: string[]
+  motivation: string
+}
+
+export async function saveRuletaSession(data: RuletaSessionInput): Promise<string> {
+  const db = getFirebaseDb()
+  const sessionsRef = ref(db, 'check-in-sessions')
+  const newRef = push(sessionsRef)
+  await set(newRef, {
+    ...data,
+    source: 'ruleta',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  })
+  return newRef.key!
+}
